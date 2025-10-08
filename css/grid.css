@@ -1,0 +1,39 @@
+body   {
+    background-color: antiquewhite;
+    font-family: "Libertinus Sans", sans-serif;
+
+}
+h1{
+    text-align: center;
+    font-size: 60px;
+}
+.grid-container{
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    margin: 0px 40px;
+}
+.grid-item{
+    border: 1px black;
+    display: flex;
+    align-items: center;
+    padding: 30px;
+}
+img{
+    width: 150px;
+}
+h2{
+    font-style: italic;
+    text-shadow: 2px 2px 5px black;
+}
+button{
+    border: none;
+    border-radius: 15px;
+    background-color: brown;
+    color: bisque;
+    cursor: pointer;
+    padding: 10px 16px;
+}
+button:hover {
+    background-color: rgb(33, 31, 26);
+}

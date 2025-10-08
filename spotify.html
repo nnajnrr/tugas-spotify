@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="spotify.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="css/spotify.css">
+</head>
+<body>
+    <div class="player">
+        <div class="cover">
+            <img src="spotifyy.jpg" alt="Spotify Cover">
+    </div>
+    <div class="details">
+        <h1 class="title">Di Akhir Perang</h1>
+        <h4 class="artist">Nadin Amizah</h4>
+        <h3 class="album">Single</h3>
+    </div>
+    <!-- garis -->
+    <div class="progeress container">
+        <div class="progress-bar">
+            <div class="progress">
+    </div>
+    <!-- menit -->
+            <div class="time">
+                <span id="currentTime">0:00</span>
+                <span id="durationTime">3:45</span>
+            </div>
+        </div>
+    <div class="controls">
+        <button class="control-btn" id="rewindBtn">
+            <span class="icon">⏮</span>
+            </button>
+        <button class="play-btn" id="playBtn">
+            <span class="icon">▶</span>
+        </button>
+        <button class="control-btn" id="fastForwardBtn">
+            <span class="icon">⏭</span>
+            </button>
+        </div>
+    </div>
+
+    <audio controls id="audioPlayer">
+    <source src="nadinamizah.mp3" type="audio/mpeg">
+</audio>
+<script>
+        const audioPlayer = document.getElementById('audioPlayer');
+        const currentTimeDisplay = document.getElementById('currentTime');
+        const durationTimeDisplay = document.getElementById('durationTime');
+        const playBtn = document.getElementById('playBtn');
+        const rewindBtn = document.getElementById('rewindBtn');
+        const fastForwardBtn = document.getElementById('fastForwardBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+
+        // Ambil data waktu mp3
+        audioPlayer.addEventListener('loadedmetadata', function() {
+            durationTimeDisplay.textContent = formatTime(audioPlayer.duration);
+        });
+
+        // Update waktu jalan nya mp3
+        audioPlayer.addEventListener('timeupdate', function() {
+            currentTimeDisplay.textContent = formatTime(audioPlayer.currentTime);
+            const progressPercentage = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            document.querySelector('.progress').style.width = progressPercentage + '%';
+        });
+
+        // Fungsi untuk mengontrol musik
+        playBtn.addEventListener('click', function() {
+            const icon = this.querySelector('.icon');
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                icon.textContent = '⏸';
+            } else {
+                audioPlayer.pause();
+                icon.textContent = '▶';
+            }
+        });
+
+        // Mundur 10 Detik
+        rewindBtn.addEventListener('click', function() {
+            audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 10);
+        });
+
+        // Percepat 10 detik
+        fastForwardBtn.addEventListener('click', function() {
+            audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 10);
+        });
+
+        document.querySelector('.progress-bar').addEventListener('click', function(e) {
+            const progressBar = this;
+            const clickPosition = e.clientX - progressBar.getBoundingClientRect().left;
+            const seekPercentage = (clickPosition / progressBar.offsetWidth);
+            
+            audioPlayer.currentTime = audioPlayer.duration * seekPercentage;
+        });
+
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+    </script>
+</body>
+</html>
